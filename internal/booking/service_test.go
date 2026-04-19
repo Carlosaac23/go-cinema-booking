@@ -5,11 +5,12 @@ import (
 	"sync/atomic"
 	"testing"
 
+	"github.com/Carlosaac23/go-cinema-booking/internal/adapters/redis"
 	"github.com/google/uuid"
 )
 
 func TestConcurrentBooking_ExactlyOneWins(t *testing.T) {
-	store := NewMemoryStore()
+	store := NewRedisStore(redis.NewClient("localhost:6379"))
 	svc := NewService(store)
 
 	const numGoroutines = 100_000
