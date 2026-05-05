@@ -25,7 +25,7 @@ func TestConcurrentBooking_ExactlyOneWins(t *testing.T) {
 	for i := range numGoroutines {
 		go func(userNum int) {
 			defer wg.Done()
-			err := svc.Book(Booking{
+			_, err := svc.Book(Booking{
 				MovieID: "Jurassic Park",
 				SeatID:  "A1",
 				UserID:  uuid.New().String(),
